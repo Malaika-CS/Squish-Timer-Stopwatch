@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squish — Stopwatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="toast" id="toast">Lap recorded 🎉</div>
+
+  <div class="card" id="card">
+
+    <div class="top-row">
+      <div class="brand">
+        <span class="mascot" id="mascot">😴</span>
+        <h1>SQUISH<span>TIMER</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="mini-btn" id="muteBtn" title="Mute/Unmute">🔊</button>
+        <button class="mini-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
+      </div>
+    </div>
+
+    <div class="pb-badge" id="pbBadge" style="display:none;">
+      🏆 <span>Personal Best: <b id="pbValue">--</b></span>
+    </div>
+
+    <div class="dial-stage">
+      <svg class="dial-svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF5CA8"/>
+            <stop offset="50%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#7C4DFF"/>
+          </linearGradient>
+        </defs>
+        <circle class="dial-track" cx="120" cy="120" r="100"></circle>
+        <circle class="dial-progress" id="dialProgress" cx="120" cy="120" r="100"></circle>
+      </svg>
+      <div class="dial-center">
+        <div class="digital-time" id="digitalTime">00<span class="colon">:</span>00<span class="cs">.00</span></div>
+        <p class="status" id="statusText">Ready to squish!</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-start">▶ Start</button>
+      <button id="pauseBtn" class="btn btn-pause" disabled>⏸ Pause</button>
+      <button id="lapBtn" class="btn btn-lap" disabled>🚩 Lap</button>
+      <button id="resetBtn" class="btn btn-reset">🔄 Reset</button>
+    </div>
+
+    <p class="shortcut-hint">Space Start/Pause &nbsp;·&nbsp; L Lap &nbsp;·&nbsp; R Reset</p>
+
+    <div class="lap-panel">
+      <div class="lap-head"><span>LAP</span><span>SPLIT</span><span>TOTAL</span></div>
+      <div class="lap-body" id="lapList">
+        <p class="lap-empty">No laps yet — press Lap while running!</p>
+      </div>
+      <button class="export-btn" id="exportBtn" disabled>⬇ Export Laps</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
